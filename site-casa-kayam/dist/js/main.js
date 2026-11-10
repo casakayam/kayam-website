@@ -11,22 +11,53 @@
   let scrollTicking = false;
 
   function initPromoFloat() {
-    const promoUrl = "https://kayam-partner-portal.fly.dev/reservar?promo=STAYDIFFERENT";
+    // LobbyPMS can't pre-fill a promo code from the URL, so we copy it to the
+    // clipboard and show it before opening the booking engine.
+    const promoCode = "STAYDIFFERENT";
+    const promoUrl = "https://engine.lobbypms.com/casa-kayam?";
     const lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
     const labelByLang = {
-      en: "Book with 10% off",
-      es: "Reservar con 10% de descuento",
-      fr: "Reserver avec 10% de reduction"
+      en: "Book with 10% off – code STAYDIFFERENT",
+      es: "Reservar con 10% de descuento – código STAYDIFFERENT",
+      fr: "Réserver avec 10% de réduction – code STAYDIFFERENT"
+    };
+    const toastByLang = {
+      en: `Code <strong>${promoCode}</strong> copied – paste it in “Do you have a discount code?”`,
+      es: `Código <strong>${promoCode}</strong> copiado – pégalo en “¿Tienes un código de descuento?”`,
+      fr: `Code <strong>${promoCode}</strong> copié – collez-le dans « Code de réduction »`
     };
     const promoFloat = document.createElement("a");
     promoFloat.className = "promo-float";
     promoFloat.href = promoUrl;
+    promoFloat.target = "_blank";
+    promoFloat.rel = "noreferrer";
     promoFloat.setAttribute("aria-label", labelByLang[lang] || labelByLang.en);
     promoFloat.innerHTML = `
       <span class="promo-float__badge">10%</span>
       <span class="promo-float__text">OFF</span>
     `;
 
+    const promoToast = document.createElement("div");
+    promoToast.className = "promo-toast";
+    promoToast.setAttribute("role", "status");
+    promoToast.setAttribute("aria-live", "polite");
+    let toastTimer;
+
+    promoFloat.addEventListener("click", function () {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(promoCode).catch(function () {});
+        }
+      } catch (e) {}
+      promoToast.innerHTML = toastByLang[lang] || toastByLang.en;
+      promoToast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        promoToast.classList.remove("is-visible");
+      }, 8000);
+    });
+
+    body.appendChild(promoToast);
     body.appendChild(promoFloat);
   }
 
