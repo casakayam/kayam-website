@@ -10,8 +10,8 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://casakayam.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casakayam.com/es.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://casakayam.com/fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casakayam.com/es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://casakayam.com/fr"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://casakayam.com/"/>
 
     <image:image>
@@ -98,13 +98,13 @@
 
   <!-- ===================== Español ===================== -->
   <url>
-    <loc>https://casakayam.com/es.html</loc>
+    <loc>https://casakayam.com/es</loc>
     <lastmod>2026-06-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://casakayam.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casakayam.com/es.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://casakayam.com/fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casakayam.com/es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://casakayam.com/fr"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://casakayam.com/"/>
 
     <image:image>
@@ -191,13 +191,13 @@
 
   <!-- ===================== Français ===================== -->
   <url>
-    <loc>https://casakayam.com/fr.html</loc>
+    <loc>https://casakayam.com/fr</loc>
     <lastmod>2026-06-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://casakayam.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://casakayam.com/es.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://casakayam.com/fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://casakayam.com/es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://casakayam.com/fr"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://casakayam.com/"/>
 
     <image:image>

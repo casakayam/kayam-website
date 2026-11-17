@@ -1,24 +1,23 @@
 # Redirections 301 — migration depuis l'ancien site Odoo
-# Règle Netlify : la PREMIÈRE correspondance gagne, donc on met le plus spécifique en haut.
-
-# --- Domaine secondaire kayamproject.com → domaine canonical casakayam.com ---
-# (redirection 301 forte, en conservant le chemin demandé)
-https://kayamproject.com/*       https://casakayam.com/:splat   301!
-https://www.kayamproject.com/*   https://casakayam.com/:splat   301!
+# Hébergement : Cloudflare Pages (depuis nov. 2026, avant : Netlify).
+# La PREMIÈRE correspondance gagne, donc on met le plus spécifique en haut.
+#
+# À savoir sur Cloudflare Pages :
+# - Les pages sont servies sans « .html » : /es.html est redirigé automatiquement vers /es,
+#   et /index.html vers /. Ne JAMAIS ajouter une règle /es -> /es.html (boucle infinie).
+# - Les redirections de domaine entier ne se font pas ici : kayamproject.com -> casakayam.com
+#   est une « Redirect Rule » dans le tableau de bord Cloudflare (zone kayamproject.com).
 
 # --- Kayam Records : vers le site existant ---
-/kayam-records        https://kayamrecords.com/        301!
-/kayam-records/*      https://kayamrecords.com/:splat  301!
+/kayam-records        https://kayamrecords.com/        301
+/kayam-records/*      https://kayamrecords.com/:splat  301
 
-# --- Casa Kayam : vers la nouvelle page d'accueil ---
-/index.html          /          301!
-/en                  /          301!
-/en/                 /          301!
-/es                  /es.html   301!
-/es/                 /es.html   301!
-/fr                  /fr.html   301!
-/fr/                 /fr.html   301!
-/casa-kayam           /   301
+# --- Anciennes adresses de langue ---
+/en                  /     301
+/en/                 /     301
+/es/                 /es   301
+/fr/                 /fr   301
+/casa-kayam          /     301
 
 # --- Anciennes pages Odoo sans équivalent → accueil (évite les 404) ---
 /actividades          /   301
